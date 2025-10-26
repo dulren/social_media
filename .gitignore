@@ -1,0 +1,36 @@
+# Environment files
+.env
+.env.*
+
+# Local database data
+postgres-data/
+postgres/data/
+pgdata/
+
+# Logs
+*.log
+
+# Dependency / build artifacts
+bin/
+build/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Module vendor directory
+vendor/
+
+# IDE / editor settings
+.idea/
+.vscode/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+

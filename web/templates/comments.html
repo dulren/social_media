@@ -1,0 +1,64 @@
+{{define "comments.content"}}
+<div class="page-container">
+	<nav class="navbar">
+		<div class="navbar__links">
+			<a class="navbar__link" href="/feed">Feed</a>
+			<a class="navbar__link" href="/search">Search</a>
+			<a class="navbar__link" href="/profile">Profile</a>
+			<form class="inline-form" method="post" action="/logout">
+				<button class="navbar__link navbar__link--action" type="submit">Logout</button>
+			</form>
+		</div>
+	</nav>
+
+	<div class="page-body comments-layout">
+		<a class="link link--muted" href="/feed">Back to feed</a>
+		<h1 class="page-title">Post details</h1>
+
+		<article class="post-card">
+			<div class="post-meta">
+				<div>
+					<span class="post-meta__author">{{.Post.Author.Name}}</span>
+					<span class="post-meta__username">@{{.Post.Author.Username}}</span>
+				</div>
+				<span class="timestamp">{{.Post.CreatedAt.Format "02 Jan 2006 15:04"}}</span>
+			</div>
+			<p class="post-content">{{.Post.Content}}</p>
+			<div class="post-actions">
+				<span class="post-stats">Likes {{.Post.Likes}} | Comments {{.Post.Comments}}</span>
+			</div>
+		</article>
+
+		<section class="composer">
+			{{if .Error}}
+			<div class="alert alert--error">{{.Error}}</div>
+			{{end}}
+			<form method="post" action="/feed/posts/{{.Post.ID}}/comments">
+				<label>
+					Add a comment
+					<textarea name="text" maxlength="500" required>{{.Draft}}</textarea>
+				</label>
+				<div class="composer__actions">
+					<span class="composer__counter">Max 500 characters</span>
+					<button class="button" type="submit">Comment</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="comments-section">
+			{{range .Comments}}
+			<div class="comment-card">
+				<div class="comment-meta">
+					<span class="post-meta__author">{{.Author.Name}}</span>
+					<span class="post-meta__username">@{{.Author.Username}}</span>
+					<span class="timestamp">{{.CreatedAt.Format "02 Jan 2006 15:04"}}</span>
+				</div>
+				<p class="comment-content">{{.Text}}</p>
+			</div>
+			{{else}}
+			<p class="empty-state">No comments yet. Be the first to share your thoughts!</p>
+			{{end}}
+		</section>
+	</div>
+</div>
+{{end}}

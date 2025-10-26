@@ -1,0 +1,8 @@
+{{define "welcome.content"}}
+{{if .Message}}
+<div class="alert alert--success">{{.Message}}</div>
+{{end}}
+<p class="card__subtitle">You are signed in to your account</p>
+<div class="welcome-message">Hi, {{.Name}}!</div>
+<a class="link" href="/login">Sign out and switch account</a>
+{{end}}

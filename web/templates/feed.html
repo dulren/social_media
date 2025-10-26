@@ -1,0 +1,80 @@
+{{define "feed.content"}}
+<div class="page-container">
+	<nav class="navbar">
+		<div class="navbar__links">
+			<a class="navbar__link" href="/feed">Feed</a>
+			<a class="navbar__link" href="/search">Search</a>
+			<a class="navbar__link" href="/profile">Profile</a>
+			<form class="inline-form" method="post" action="/logout">
+				<button class="navbar__link navbar__link--action" type="submit">Logout</button>
+			</form>
+		</div>
+	</nav>
+
+	<div class="page-body feed-layout">
+		<header class="space-between">
+			<div>
+				<h1 class="page-title">Hello, {{.Profile.Name}}!</h1>
+				<span class="muted">@{{.Profile.Username}}</span>
+			</div>
+			<span class="muted">Posts from people you follow</span>
+		</header>
+
+	{{if .Error}}
+	<div class="alert alert--error">{{.Error}}</div>
+	{{end}}
+	{{if .Success}}
+	<div class="alert alert--success">{{.Success}}</div>
+	{{end}}
+
+	<section class="composer">
+		<form method="post" action="/feed/posts">
+			<label>
+				<span>Share something with your friends</span>
+				<textarea name="content" maxlength="500" placeholder="What's on your mind today?" required></textarea>
+			</label>
+			<div class="composer__actions">
+				<span class="composer__counter">Up to 500 characters</span>
+				<button class="button" type="submit">Publish</button>
+			</div>
+		</form>
+	</section>
+
+	<section class="stack">
+		{{range .Posts}}
+		<article class="post-card">
+			<div class="post-meta">
+				<div>
+					<span class="post-meta__author">{{.Author.Name}}</span>
+					<span class="post-meta__username">@{{.Author.Username}}</span>
+				</div>
+				<span class="timestamp">{{.CreatedAt.Format "02 Jan 2006 15:04"}}</span>
+			</div>
+			<p class="post-content">{{.Content}}</p>
+			<div class="post-actions">
+				<span class="post-stats">Likes {{.Likes}} | Comments {{.Comments}}</span>
+				{{if .HasLiked}}
+				<form method="post" action="/feed/posts/{{.ID}}/unlike">
+					<input type="hidden" name="redirect" value="/feed">
+					<button class="button button--ghost" type="submit">Unlike</button>
+				</form>
+				{{else}}
+				<form method="post" action="/feed/posts/{{.ID}}/like">
+					<input type="hidden" name="redirect" value="/feed">
+					<button class="button button--ghost" type="submit">Like</button>
+				</form>
+				{{end}}
+				<a class="link" href="/feed/posts/{{.ID}}/comments">Open comments</a>
+			</div>
+		</article>
+		{{else}}
+		<p class="empty-state">Your feed is quiet. Follow people and start the conversation!</p>
+		{{end}}
+	</section>
+</div>
+</div>
+{{end}}
+
+
+
+

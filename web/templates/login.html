@@ -1,0 +1,19 @@
+{{define "login.content"}}
+<h1 class="card__title">Welcome back!</h1>
+<p class="card__subtitle">Log in with your email and password</p>
+{{if .Error}}
+<div class="alert alert--error">{{.Error}}</div>
+{{end}}
+<form method="post" action="/login" autocomplete="on" novalidate>
+    <label>
+        Email
+        <input type="email" name="email" value="{{.Email}}" autocomplete="email" required>
+    </label>
+    <label>
+        Password
+        <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="btn btn--full">Sign in</button>
+</form>
+<p class="auth-meta">Don't have an account? <a href="/register">Sign up</a></p>
+{{end}}

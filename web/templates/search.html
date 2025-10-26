@@ -1,0 +1,61 @@
+{{define "search.content"}}
+<div class="page-container">
+	<nav class="navbar">
+		<div class="navbar__links">
+			<a class="navbar__link" href="/feed">Feed</a>
+			<a class="navbar__link" href="/search">Search</a>
+			<a class="navbar__link" href="/profile">Profile</a>
+			<form class="inline-form" method="post" action="/logout">
+				<button class="navbar__link navbar__link--action" type="submit">Logout</button>
+			</form>
+		</div>
+	</nav>
+
+	<div class="page-body following-layout">
+		<h1 class="page-title">Find people</h1>
+
+		<form class="profile-form" method="get" action="/search">
+			<label>
+				Search query
+				<input type="text" name="q" value="{{.Query}}" placeholder="Username or name" maxlength="50" required>
+			</label>
+			<button class="button" type="submit">Search</button>
+		</form>
+
+		{{if .Error}}
+		<div class="alert alert--error">{{.Error}}</div>
+		{{end}}
+		{{if .Message}}
+		<p class="muted">{{.Message}}</p>
+		{{end}}
+
+		{{if .Results}}
+		<div class="following-list">
+			{{range .Results}}
+			<div class="following-item">
+				<div>
+					<strong>{{.Profile.Name}}</strong>
+					<div class="muted">@{{.Profile.Username}} · {{.Profile.Email}}</div>
+				</div>
+				{{if .IsFollowing}}
+				<form class="inline-form" method="post" action="/profile/unfollow/{{.Profile.ID}}">
+					<input type="hidden" name="redirect" value="{{$.Redirect}}">
+					<button class="button button--ghost" type="submit">Unfollow</button>
+				</form>
+				{{else}}
+				<form class="inline-form" method="post" action="/profile/follow/{{.Profile.ID}}">
+					<input type="hidden" name="redirect" value="{{$.Redirect}}">
+					<button class="button" type="submit">Follow</button>
+				</form>
+				{{end}}
+			</div>
+			{{end}}
+		</div>
+		{{else}}
+			{{if .Query}}
+			<p class="empty-state">No users found for "{{.Query}}".</p>
+			{{end}}
+		{{end}}
+	</div>
+</div>
+{{end}}

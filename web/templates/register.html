@@ -1,0 +1,31 @@
+{{define "register.content"}}
+<h1 class="card__title">Join the community</h1>
+<p class="card__subtitle">Fill out the form to create your profile</p>
+{{if .Error}}
+<div class="alert alert--error">{{.Error}}</div>
+{{end}}
+<form method="post" action="/register" autocomplete="on" novalidate>
+    <label>
+        Name
+        <input type="text" name="name" value="{{.Name}}" autocomplete="name" required>
+    </label>
+    <label>
+        Email
+        <input type="email" name="email" value="{{.Email}}" autocomplete="email" required>
+    </label>
+    <label>
+        Username
+        <input type="text" name="username" value="{{.Username}}" pattern="[a-z0-9][a-z0-9._]{1,28}[a-z0-9]" minlength="3" maxlength="30" title="3-30 lowercase letters, digits, dots or underscores" autocomplete="username" required>
+        <small class="muted">Lowercase letters, digits, dots and underscores</small>
+    </label>
+    <label>
+        Password
+        <input type="password" name="password" autocomplete="new-password" required>
+    </label>
+    <button type="submit" class="btn btn--full">Create account</button>
+</form>
+<p class="auth-meta">Already have an account? <a href="/login">Sign in</a></p>
+{{end}}
+
+
+
